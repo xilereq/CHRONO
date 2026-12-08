@@ -2,6 +2,7 @@ package pl.chrono.reportmanager.renderer;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 import pl.chrono.reportmanager.dto.ReportDocument;
 import pl.chrono.reportmanager.dto.ReportField;
@@ -12,6 +13,7 @@ public class CsvReportRenderer implements I_ReportRenderer {
 
   private static final String UTF8_BOM = "﻿";
   private static final String SEPARATOR = ";";
+  private static final String QUOTE = "\"";
 
   @Override
   public ReportFormat format() {
@@ -33,6 +35,13 @@ public class CsvReportRenderer implements I_ReportRenderer {
   }
 
   private void appendLine(StringBuilder csv, List<String> values) {
-    csv.append(String.join(SEPARATOR, values)).append('\n');
+    csv.append(values.stream().map(this::escape).collect(Collectors.joining(SEPARATOR)))
+        .append('\n');
+  }
+
+  private String escape(String value) {
+    boolean needsQuoting = value.contains(SEPARATOR) || value.contains(QUOTE)
+        || value.contains("\n") || value.contains("\r");
+    return needsQuoting ? QUOTE + value.replace(QUOTE, QUOTE + QUOTE) + QUOTE : value;
   }
 }
