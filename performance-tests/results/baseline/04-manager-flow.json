@@ -1,0 +1,151 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "count": 80,
+            "rate": 282.6371284864782
+        },
+        "iterations": {
+            "count": 20,
+            "rate": 70.65928212161955
+        },
+        "http_req_waiting": {
+            "avg": 37.4716358125,
+            "min": 16.414813,
+            "med": 33.853941500000005,
+            "max": 95.044324,
+            "p(90)": 58.87336590000001,
+            "p(95)": 65.41682779999998
+        },
+        "http_req_blocked": {
+            "avg": 3.243531375000001,
+            "min": 0.00266,
+            "med": 0.0056725000000000005,
+            "max": 20.319505,
+            "p(90)": 12.8833501,
+            "p(95)": 14.85465925
+        },
+        "http_req_receiving": {
+            "med": 0.247942,
+            "max": 2.916311,
+            "p(90)": 0.7900828000000004,
+            "p(95)": 1.2548709499999993,
+            "avg": 0.3813438500000002,
+            "min": 0.037514
+        },
+        "http_req_connecting": {
+            "avg": 0.1626721125,
+            "min": 0,
+            "med": 0,
+            "max": 1.812269,
+            "p(90)": 0.6504366000000003,
+            "p(95)": 1.020862399999999
+        },
+        "data_received": {
+            "count": 178604,
+            "rate": 631001.5212024869
+        },
+        "http_req_duration": {
+            "p(95)": 65.56131514999998,
+            "avg": 37.8751313875,
+            "min": 16.489334,
+            "med": 34.200194499999995,
+            "max": 95.296251,
+            "p(90)": 59.5147977,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "iteration_duration": {
+            "avg": 266.4688881,
+            "min": 240.529578,
+            "med": 273.79235700000004,
+            "max": 282.783361,
+            "p(90)": 279.4852126,
+            "p(95)": 280.35508975
+        },
+        "http_req_sending": {
+            "med": 0.0184355,
+            "max": 0.086227,
+            "p(90)": 0.03805770000000001,
+            "p(95)": 0.04556449999999999,
+            "avg": 0.022151725000000004,
+            "min": 0.007834
+        },
+        "checks": {
+            "passes": 100,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 34.200194499999995,
+            "max": 95.296251,
+            "p(90)": 59.5147977,
+            "p(95)": 65.56131514999998,
+            "avg": 37.8751313875,
+            "min": 16.489334
+        },
+        "data_sent": {
+            "count": 57617,
+            "rate": 203558.7929000677
+        },
+        "http_req_tls_handshaking": {
+            "avg": 2.8497493875,
+            "min": 0,
+            "med": 0,
+            "max": 18.581618,
+            "p(90)": 11.140677000000002,
+            "p(95)": 13.005038249999998
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 80,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "login status 200": {
+                    "passes": 20,
+                    "fails": 0,
+                    "name": "login status 200",
+                    "path": "::login status 200",
+                    "id": "a9f04e9f501317c68a9f824e04811bea"
+                },
+                "login zwrocil token": {
+                    "name": "login zwrocil token",
+                    "path": "::login zwrocil token",
+                    "id": "843a9e9e0d33a823d7b37cf79acc5f93",
+                    "passes": 20,
+                    "fails": 0
+                },
+                "manager notifications/unread 200": {
+                    "passes": 20,
+                    "fails": 0,
+                    "name": "manager notifications/unread 200",
+                    "path": "::manager notifications/unread 200",
+                    "id": "c2570574642f89761e28c90aecc2c034"
+                },
+                "GET /api/applications/manager/pending 200": {
+                    "name": "GET /api/applications/manager/pending 200",
+                    "path": "::GET /api/applications/manager/pending 200",
+                    "id": "269854cecb61a2655a67d1e58ea2a6bc",
+                    "passes": 20,
+                    "fails": 0
+                },
+                "PATCH /api/applications/{id}/status 200": {
+                    "fails": 0,
+                    "name": "PATCH /api/applications/{id}/status 200",
+                    "path": "::PATCH /api/applications/{id}/status 200",
+                    "id": "5aa34d438419a33e5f1f35eafa0c3cde",
+                    "passes": 20
+                }
+            }
+    }
+}

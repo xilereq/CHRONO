@@ -1,14 +1,56 @@
 services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: chrono-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chrono}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Brak POSTGRES_PASSWORD w .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d$${POSTGRES_DB:-chrono}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
   backend:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: chrono-backend
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
     ports:
       - "8443:8443"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-chrono}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      APPLICATION_SECURITY_JWT_SECRET_KEY: ${APPLICATION_SECURITY_JWT_SECRET_KEY}
+      APPLICATION_SECURITY_JWT_EXPIRATION: ${APPLICATION_SECURITY_JWT_EXPIRATION:-86400000}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-smtp.gmail.com}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: ${SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH:-true}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: ${SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE:-true}
+      SERVER_SSL_KEY_STORE: file:/app/certs/chrono-keystore.p12
+      SERVER_SSL_KEY_STORE_PASSWORD: ${SERVER_SSL_KEY_STORE_PASSWORD}
+      SERVER_SSL_KEY_STORE_TYPE: ${SERVER_SSL_KEY_STORE_TYPE:-pkcs12}
+      SERVER_SSL_KEY_ALIAS: ${SERVER_SSL_KEY_ALIAS:-chrono}
+      CHRONO_GOOGLE_CLIENT_ID: ${CHRONO_GOOGLE_CLIENT_ID}
+      CHRONO_GOOGLE_CLIENT_SECRET: ${CHRONO_GOOGLE_CLIENT_SECRET}
+      CHRONO_GOOGLE_TOKEN_ENCRYPTION_KEY: ${CHRONO_GOOGLE_TOKEN_ENCRYPTION_KEY}
+    volumes:
+      - ${SSL_KEYSTORE_PATH:-./workforce-api/src/main/resources/chrono-keystore.p12}:/app/certs/chrono-keystore.p12:ro
 
   frontend:
     build:
@@ -20,3 +62,19 @@ services:
       - "3000:80"
     depends_on:
       - backend
+
+  k6:
+    image: grafana/k6:latest
+    container_name: chrono-k6
+    profiles:
+      - perf
+    depends_on:
+      - backend
+    environment:
+      BASE_URL: ${K6_BASE_URL:-https://backend:8443}
+    volumes:
+      - ./performance-tests:/scripts
+    working_dir: /scripts
+
+volumes:
+  postgres_data:

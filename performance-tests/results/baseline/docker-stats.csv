@@ -1,0 +1,16 @@
+timestamp,container,cpu_perc,mem_usage,mem_perc
+20:33:14,chrono-backend,0.33%,567.5MiB / 15.44GiB,3.59%
+20:33:14,chrono-postgres,3.06%,113.2MiB / 15.44GiB,0.72%
+20:33:14,chrono-gui,0.00%,16.31MiB / 15.44GiB,0.10%
+20:33:19,chrono-backend,518.77%,745.6MiB / 15.44GiB,4.72%
+20:33:19,chrono-postgres,97.39%,155MiB / 15.44GiB,0.98%
+20:33:19,chrono-gui,0.00%,16.31MiB / 15.44GiB,0.10%
+20:33:23,chrono-backend,512.93%,887.6MiB / 15.44GiB,5.61%
+20:33:23,chrono-postgres,0.13%,177.3MiB / 15.44GiB,1.12%
+20:33:23,chrono-gui,0.00%,16.31MiB / 15.44GiB,0.10%
+20:33:27,chrono-backend,43.68%,1.011GiB / 15.44GiB,6.55%
+20:33:27,chrono-postgres,0.43%,182.6MiB / 15.44GiB,1.15%
+20:33:27,chrono-gui,0.00%,16.32MiB / 15.44GiB,0.10%
+20:33:31,chrono-backend,905.37%,1.187GiB / 15.44GiB,7.69%
+20:33:31,chrono-postgres,147.56%,186.6MiB / 15.44GiB,1.18%
+20:33:31,chrono-gui,0.00%,16.32MiB / 15.44GiB,0.10%

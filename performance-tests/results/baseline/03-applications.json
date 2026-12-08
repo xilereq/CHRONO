@@ -1,0 +1,144 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 150,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 70.666298,
+            "avg": 15.020476373333334,
+            "min": 0,
+            "med": 0,
+            "max": 73.736925,
+            "p(90)": 65.19528879999997
+        },
+        "iterations": {
+            "rate": 99.58421736981657,
+            "count": 50
+        },
+        "http_req_waiting": {
+            "avg": 106.61141113999996,
+            "min": 13.027088,
+            "med": 82.2480275,
+            "max": 259.801446,
+            "p(90)": 212.91758529999998,
+            "p(95)": 227.04801084999997
+        },
+        "checks": {
+            "passes": 200,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "p(95)": 499.7082001,
+            "avg": 470.55827067999996,
+            "min": 417.159876,
+            "med": 479.007246,
+            "max": 501.834856,
+            "p(90)": 498.4756786
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 13.074866,
+            "med": 82.4483745,
+            "max": 260.876857,
+            "p(90)": 213.19144259999996,
+            "p(95)": 227.36947145,
+            "avg": 107.19049102666666
+        },
+        "http_req_connecting": {
+            "p(95)": 0.9193783499999991,
+            "avg": 0.16708977333333336,
+            "min": 0,
+            "med": 0,
+            "max": 2.362602,
+            "p(90)": 0.49547959999999974
+        },
+        "http_req_sending": {
+            "p(95)": 0.06385489999999985,
+            "avg": 0.040153440000000006,
+            "min": 0.006352,
+            "med": 0.0216485,
+            "max": 1.736888,
+            "p(90)": 0.0472889
+        },
+        "data_sent": {
+            "count": 130141,
+            "rate": 259199.792654506
+        },
+        "http_req_duration": {
+            "avg": 107.19049102666666,
+            "min": 13.074866,
+            "med": 82.4483745,
+            "max": 260.876857,
+            "p(90)": 213.19144259999996,
+            "p(95)": 227.36947145,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "http_req_receiving": {
+            "med": 0.245362,
+            "max": 12.363096,
+            "p(90)": 1.1385600999999999,
+            "p(95)": 1.9757082999999982,
+            "avg": 0.5389264466666667,
+            "min": 0.030392
+        },
+        "http_reqs": {
+            "count": 150,
+            "rate": 298.75265210944974
+        },
+        "http_req_blocked": {
+            "max": 76.281851,
+            "p(90)": 67.16981889999997,
+            "p(95)": 72.54575129999999,
+            "avg": 15.650703220000004,
+            "min": 0.00283,
+            "med": 0.0062635
+        },
+        "data_received": {
+            "count": 214338,
+            "rate": 426893.6396522349
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "login status 200": {
+                    "name": "login status 200",
+                    "path": "::login status 200",
+                    "id": "a9f04e9f501317c68a9f824e04811bea",
+                    "passes": 50,
+                    "fails": 0
+                },
+                "login zwrocil token": {
+                    "id": "843a9e9e0d33a823d7b37cf79acc5f93",
+                    "passes": 50,
+                    "fails": 0,
+                    "name": "login zwrocil token",
+                    "path": "::login zwrocil token"
+                },
+                "POST /api/applications/employee 201": {
+                    "path": "::POST /api/applications/employee 201",
+                    "id": "e7f20adb19a811793b22ccf5b1d5c0fe",
+                    "passes": 50,
+                    "fails": 0,
+                    "name": "POST /api/applications/employee 201"
+                },
+                "GET /api/applications/my 200": {
+                    "name": "GET /api/applications/my 200",
+                    "path": "::GET /api/applications/my 200",
+                    "id": "071ddc275c0dac5637c26ddf7130baf6",
+                    "passes": 50,
+                    "fails": 0
+                }
+            }
+    }
+}

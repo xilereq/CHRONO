@@ -3,7 +3,7 @@ WORKDIR /app
 
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && sed -i 's/\r$//' mvnw
+RUN tr -d '\r' < mvnw > mvnw.tmp && mv mvnw.tmp mvnw && chmod +x mvnw
 
 COPY application-manager/pom.xml application-manager/
 COPY database-manager/pom.xml database-manager/
@@ -18,9 +18,7 @@ RUN ./mvnw dependency:go-offline -B
 
 COPY . .
 
-RUN sed -i 's|localhost:5432|host.docker.internal:5432|g' workforce-api/src/main/resources/application-local.properties
-
-RUN chmod +x mvnw && sed -i 's/\r$//' mvnw && \
+RUN tr -d '\r' < mvnw > mvnw.tmp && mv mvnw.tmp mvnw && chmod +x mvnw && \
     ./mvnw clean package -DskipTests \
     -Dcheckstyle.skip=true \
     -Dpmd.skip=true \

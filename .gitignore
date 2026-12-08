@@ -39,7 +39,16 @@ application-local.properties
 # Keystore files
 *.p12
 *.jks
-/docs
 gui/cypress/downloads
 gui/cypress/screenshots
 gui/cypress/videos
+
+# Lokalne nadpisania Dockera (nie wysyłać do gita)
+docker-compose.override.yml
+docs/nginx-http.conf
+
+.env
+.env.*
+!.env.example
+performance-tests/results/*
+!performance-tests/results/baseline/

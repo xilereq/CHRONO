@@ -1,0 +1,182 @@
+{
+    "metrics": {
+        "iterations": {
+            "rate": 6.201103000608571,
+            "count": 20
+        },
+        "http_req_receiving": {
+            "min": 0.030445,
+            "med": 0.096854,
+            "max": 6.268471,
+            "p(90)": 0.23833990000000008,
+            "p(95)": 0.36909214999999995,
+            "avg": 0.1867779571428572
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 140,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "data_received": {
+            "rate": 128666.37610447721,
+            "count": 414979
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 347.260832,
+            "max": 1458.096042,
+            "p(90)": 1392.6072412,
+            "p(95)": 1408.1981581999996,
+            "avg": 412.95164760000023,
+            "min": 17.178068
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 1.229403,
+            "p(90)": 0.15548630000000013,
+            "p(95)": 0.4195099999999961,
+            "avg": 0.06552994999999998,
+            "min": 0
+        },
+        "http_req_blocked": {
+            "min": 0.002631,
+            "med": 0.005808499999999999,
+            "max": 21.10671,
+            "p(90)": 11.3121057,
+            "p(95)": 11.720456749999999,
+            "avg": 1.726443614285715
+        },
+        "vus_max": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "http_req_duration": {
+            "max": 1458.096042,
+            "p(90)": 1392.6072412,
+            "p(95)": 1408.1981581999996,
+            "avg": 412.95164760000023,
+            "min": 17.178068,
+            "med": 347.260832,
+            "thresholds": {
+                "p(95)<5000": false
+            }
+        },
+        "http_reqs": {
+            "count": 140,
+            "rate": 43.40772100426
+        },
+        "http_req_tls_handshaking": {
+            "avg": 1.4564600285714286,
+            "min": 0,
+            "med": 0,
+            "max": 19.557063,
+            "p(90)": 9.258312000000002,
+            "p(95)": 10.080500099999998
+        },
+        "http_req_waiting": {
+            "p(95)": 1408.0044281499997,
+            "avg": 412.7282411714285,
+            "min": 16.775696,
+            "med": 347.1575045,
+            "max": 1457.973564,
+            "p(90)": 1392.4826022
+        },
+        "http_req_sending": {
+            "p(95)": 0.1095915999999998,
+            "avg": 0.03662847142857143,
+            "min": 0.0085,
+            "med": 0.0212635,
+            "max": 0.538927,
+            "p(90)": 0.05762460000000004
+        },
+        "data_sent": {
+            "rate": 25040.9840819075,
+            "count": 80763
+        },
+        "vus": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "iteration_duration": {
+            "p(95)": 3224.75204765,
+            "avg": 3206.8910421000005,
+            "min": 3184.316028,
+            "med": 3209.7556205,
+            "max": 3224.802771,
+            "p(90)": 3219.079873
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 160,
+            "value": 1
+        }
+    },
+    "root_group": {
+        "checks": {
+            "login status 200": {
+                "name": "login status 200",
+                "path": "::login status 200",
+                "id": "a9f04e9f501317c68a9f824e04811bea",
+                "passes": 20,
+                "fails": 0
+            },
+            "login zwrocil token": {
+                "name": "login zwrocil token",
+                "path": "::login zwrocil token",
+                "id": "843a9e9e0d33a823d7b37cf79acc5f93",
+                "passes": 20,
+                "fails": 0
+            },
+            "timesheet/me (CSV) 200": {
+                "path": "::timesheet/me (CSV) 200",
+                "id": "15d118523c42768dc237946270b63dc2",
+                "passes": 20,
+                "fails": 0,
+                "name": "timesheet/me (CSV) 200"
+            },
+            "workload/team (CSV) 200": {
+                "path": "::workload/team (CSV) 200",
+                "id": "c75b03bc38157e36b6a25d8d7b5e748d",
+                "passes": 20,
+                "fails": 0,
+                "name": "workload/team (CSV) 200"
+            },
+            "timesheet/me (XLSX) 200": {
+                "name": "timesheet/me (XLSX) 200",
+                "path": "::timesheet/me (XLSX) 200",
+                "id": "982e61c11aa9a2cccaa3ac1a2e607bdf",
+                "passes": 20,
+                "fails": 0
+            },
+            "workload/team (XLSX) 200": {
+                "name": "workload/team (XLSX) 200",
+                "path": "::workload/team (XLSX) 200",
+                "id": "e707b3d1d0ae63715bb0bd29505c69a1",
+                "passes": 20,
+                "fails": 0
+            },
+            "timesheet/me (PDF) 200": {
+                "id": "8275a96e9b7b9078d143f59680936496",
+                "passes": 20,
+                "fails": 0,
+                "name": "timesheet/me (PDF) 200",
+                "path": "::timesheet/me (PDF) 200"
+            },
+            "workload/team (PDF) 200": {
+                "passes": 20,
+                "fails": 0,
+                "name": "workload/team (PDF) 200",
+                "path": "::workload/team (PDF) 200",
+                "id": "cbb208c9834e427be08f8d8feb02bafd"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}
