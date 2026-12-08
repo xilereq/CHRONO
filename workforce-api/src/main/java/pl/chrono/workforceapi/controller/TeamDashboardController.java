@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/team-dashboard")
+@Tag(name = "Team dashboard", description = "Live team presence and status")
 public class TeamDashboardController extends BaseController {
 
   private final I_TeamDashboardService teamDashboardService;

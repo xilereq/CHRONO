@@ -56,8 +56,17 @@ public class ManagerDelegationService implements I_ManagerDelegationService {
     User deputy = findUser(request.deputyId());
     validateDeputy(manager, deputy, request.startDate(), request.endDate());
 
+    // Serialise concurrent requests for the same manager, otherwise two of them can both pass
+    // the overlap check below and leave the manager with two parallel deputies.
+    userData.findByIdWithPessimisticLock(managerId);
+
     if (delegationData.existsOverlapping(managerId, request.startDate(), request.endDate())) {
       throw new ManagerDelegationException.Overlapping();
+    }
+    if (delegationData.existsOverlapping(
+        deputy.getUserId(), request.startDate(), request.endDate())) {
+      throw new ManagerDelegationException.InvalidDeputy(
+          "The deputy has delegated their own permissions in this period and will be absent.");
     }
 
     ManagerDelegation delegation = new ManagerDelegation();

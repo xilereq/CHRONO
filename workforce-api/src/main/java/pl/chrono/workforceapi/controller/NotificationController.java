@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/notifications")
+@Tag(name = "Notifications", description = "In-app notifications")
 public class NotificationController extends BaseController {
 
   private final NotificationService notificationService;

@@ -1,5 +1,9 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -20,6 +24,10 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/delegations")
+@Tag(name = "Delegations", description =
+    "Temporary hand-over of a manager's permissions to a deputy. While a delegation is "
+    + "ACTIVE the deputy can review the manager's team applications, work log requests, "
+    + "dashboard and reports. Status: SCHEDULED, ACTIVE, EXPIRED or REVOKED.")
 public class ManagerDelegationController extends BaseController {
 
   private final I_ManagerDelegationService delegationService;
@@ -32,6 +40,22 @@ public class ManagerDelegationController extends BaseController {
 
   @PostMapping
   @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN', 'HR')")
+  @Operation(
+      summary = "Create a delegation",
+      description = "A manager delegates their own permissions (omit managerId). "
+          + "ADMIN and HR may pass managerId to delegate on behalf of any manager. "
+          + "Both dates are inclusive; the start date must not be in the past. "
+          + "The deputy must be active and employed for the whole period and must not "
+          + "be absent themselves (have their own delegation overlapping the period).")
+  @ApiResponse(responseCode = "201", description = "Delegation created")
+  @ApiResponse(responseCode = "400", description = "DELEGATION_INVALID_PERIOD, "
+      + "DELEGATION_INVALID_DEPUTY, DELEGATION_NOT_A_MANAGER or request validation error")
+  @ApiResponse(responseCode = "403",
+      description = "DELEGATION_FORBIDDEN - a manager tried to delegate for someone else")
+  @ApiResponse(responseCode = "404",
+      description = "USER_NOT_FOUND - manager or deputy does not exist")
+  @ApiResponse(responseCode = "409", description = "DELEGATION_OVERLAPPING - "
+      + "the manager already has a non-revoked delegation in this period")
   public ResponseEntity<ManagerDelegationDto> createDelegation(
       @RequestHeader("Authorization") String token,
       @Valid @RequestBody CreateManagerDelegationRequest request) {
@@ -43,9 +67,18 @@ public class ManagerDelegationController extends BaseController {
 
   @PatchMapping("/{delegationId}/revoke")
   @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN', 'HR')")
+  @Operation(
+      summary = "Revoke a delegation",
+      description = "Ends a scheduled or active delegation immediately. Allowed for the delegating "
+          + "manager, ADMIN and HR. The deputy cannot revoke their own delegation.")
+  @ApiResponse(responseCode = "200", description = "Delegation revoked")
+  @ApiResponse(responseCode = "403", description = "DELEGATION_FORBIDDEN")
+  @ApiResponse(responseCode = "404", description = "DELEGATION_NOT_FOUND")
+  @ApiResponse(responseCode = "409",
+      description = "DELEGATION_ALREADY_FINISHED - already revoked or expired")
   public ResponseEntity<ManagerDelegationDto> revokeDelegation(
       @RequestHeader("Authorization") String token,
-      @PathVariable Long delegationId) {
+      @Parameter(description = "Delegation ID") @PathVariable Long delegationId) {
 
     Integer requesterId = extractId(token);
     return ResponseEntity.ok(delegationService.revokeDelegation(delegationId, requesterId));
@@ -53,6 +86,10 @@ public class ManagerDelegationController extends BaseController {
 
   @GetMapping("/given")
   @PreAuthorize("hasRole('MANAGER')")
+  @Operation(summary = "Delegations given by me",
+      description = "All delegations of the logged-in manager, "
+          + "including revoked and expired, newest first.")
+  @ApiResponse(responseCode = "200", description = "List of delegations")
   public ResponseEntity<List<ManagerDelegationDto>> getGivenDelegations(
       @RequestHeader("Authorization") String token) {
 
@@ -61,6 +98,9 @@ public class ManagerDelegationController extends BaseController {
 
   @GetMapping("/received")
   @PreAuthorize("hasAnyRole('EMPLOYEE', 'MANAGER', 'HR', 'ADMIN')")
+  @Operation(summary = "Delegations received by me",
+      description = "All delegations where the logged-in user is the deputy, newest first.")
+  @ApiResponse(responseCode = "200", description = "List of delegations")
   public ResponseEntity<List<ManagerDelegationDto>> getReceivedDelegations(
       @RequestHeader("Authorization") String token) {
 
@@ -69,6 +109,9 @@ public class ManagerDelegationController extends BaseController {
 
   @GetMapping
   @PreAuthorize("hasAnyRole('ADMIN', 'HR')")
+  @Operation(summary = "All delegations",
+      description = "Every delegation in the system, newest first.")
+  @ApiResponse(responseCode = "200", description = "List of delegations")
   public ResponseEntity<List<ManagerDelegationDto>> getAllDelegations() {
     return ResponseEntity.ok(delegationService.getAllDelegations());
   }

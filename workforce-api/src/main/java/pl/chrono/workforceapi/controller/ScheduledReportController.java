@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -22,6 +23,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/reports/schedules")
+@Tag(name = "Scheduled reports", description = "Recurring report generation and e-mail delivery")
 public class ScheduledReportController extends BaseController {
 
   private final I_ScheduledReportService scheduledReportService;

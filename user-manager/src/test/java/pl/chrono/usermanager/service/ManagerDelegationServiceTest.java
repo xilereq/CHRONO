@@ -212,6 +212,30 @@ class ManagerDelegationServiceTest {
   }
 
   @Test
+  void createDelegation_RejectsDeputyWhoIsAbsentInThatPeriod() {
+    stubUsers(user(MANAGER_ID, "ROLE_MANAGER"), user(DEPUTY_ID, "ROLE_MANAGER"));
+    when(delegationData.existsOverlapping(MANAGER_ID, START, END)).thenReturn(false);
+    when(delegationData.existsOverlapping(DEPUTY_ID, START, END)).thenReturn(true);
+
+    assertThrows(ManagerDelegationException.InvalidDeputy.class, () -> service.createDelegation(
+        new CreateManagerDelegationRequest(null, DEPUTY_ID, START, END, null), MANAGER_ID));
+    verify(delegationData, never()).save(any());
+  }
+
+  @Test
+  void createDelegation_LocksManagerBeforeOverlapCheck() {
+    stubUsers(user(MANAGER_ID, "ROLE_MANAGER"), user(DEPUTY_ID, "ROLE_EMPLOYEE"));
+    stubSaveReturnsWithId();
+
+    service.createDelegation(
+        new CreateManagerDelegationRequest(null, DEPUTY_ID, START, END, null), MANAGER_ID);
+
+    org.mockito.InOrder order = org.mockito.Mockito.inOrder(userData, delegationData);
+    order.verify(userData).findByIdWithPessimisticLock(MANAGER_ID);
+    order.verify(delegationData).existsOverlapping(MANAGER_ID, START, END);
+  }
+
+  @Test
   void revokeDelegation_ManagerRevokesOwnDelegation() {
     User manager = user(MANAGER_ID, "ROLE_MANAGER");
     ManagerDelegation d = delegation(manager, user(DEPUTY_ID), TODAY, END);

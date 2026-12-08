@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -24,6 +25,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/applications")
+@Tag(name = "Applications", description = "Leave, home office and overtime applications with manager review")
 public class ApplicationController extends BaseController {
   private final I_UserApplication applicationService;
 

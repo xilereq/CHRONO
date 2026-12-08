@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/work-log-requests")
+@Tag(name = "Work log requests", description = "Corrections of work log entries reviewed by managers")
 public class WorkLogRequestController extends BaseController {
 
   private final I_WorkLogRequestService requestService;

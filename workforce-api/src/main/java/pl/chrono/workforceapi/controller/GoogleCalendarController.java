@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +19,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @Slf4j
 @RestController
+@Tag(name = "Google Calendar", description = "Google Calendar integration")
 public class GoogleCalendarController extends BaseController {
 
   private final I_GoogleCalendarService googleCalendarService;

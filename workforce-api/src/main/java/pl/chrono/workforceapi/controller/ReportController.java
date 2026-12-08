@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
@@ -20,6 +21,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/reports")
+@Tag(name = "Reports", description = "Timesheet and team reports (JSON, PDF, XLSX)")
 public class ReportController extends BaseController {
 
   private final I_ReportFacade reportFacade;

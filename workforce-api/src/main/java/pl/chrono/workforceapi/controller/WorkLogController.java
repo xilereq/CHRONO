@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -21,6 +22,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/work-log")
+@Tag(name = "Work log", description = "Clock-in, clock-out, breaks and worked time")
 public class WorkLogController extends BaseController {
   private final I_WorkLogService workLogService;
 

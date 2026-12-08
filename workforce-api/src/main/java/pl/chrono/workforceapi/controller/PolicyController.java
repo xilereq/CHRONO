@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/policies")
+@Tag(name = "Work policies", description = "Working time policies: required hours, rounding, limits")
 public class PolicyController extends BaseController {
 
   private final I_PolicyService policyService;

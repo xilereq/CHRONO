@@ -1,5 +1,7 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -24,6 +26,8 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping("/api/auth")
+@SecurityRequirements
+@Tag(name = "Authentication", description = "Login, token refresh and password reset")
 public class AuthController {
 
   private final AuthService authService;

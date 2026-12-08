@@ -157,6 +157,22 @@ class ManagerDelegationServiceIT {
   }
 
   @Test
+  void managersCannotDeputiseForEachOtherInTheSamePeriod() {
+    User otherManager = persistUser("piotr.kierownik@test.pl", role("ROLE_MANAGER"));
+    create(otherManager, TODAY, TODAY.plusDays(5));
+
+    assertThatThrownBy(() -> service.createDelegation(
+        new CreateManagerDelegationRequest(null, manager.getUserId(), TODAY.plusDays(3), TODAY.plusDays(7), null),
+        otherManager.getUserId()))
+        .isInstanceOf(ManagerDelegationException.InvalidDeputy.class);
+
+    ManagerDelegationDto afterReturn = service.createDelegation(
+        new CreateManagerDelegationRequest(null, manager.getUserId(), TODAY.plusDays(6), TODAY.plusDays(7), null),
+        otherManager.getUserId());
+    assertThat(afterReturn.status()).isEqualTo("SCHEDULED");
+  }
+
+  @Test
   void historyContainsRevokedAndActiveNewestFirst() {
     ManagerDelegationDto revoked = create(deputy, TODAY, TODAY.plusDays(1));
     service.revokeDelegation(revoked.id(), manager.getUserId());

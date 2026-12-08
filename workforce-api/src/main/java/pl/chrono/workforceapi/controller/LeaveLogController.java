@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/leave-log")
+@Tag(name = "Leave log", description = "Leave balance history")
 public class LeaveLogController extends BaseController {
   private final I_LeaveLogService leaveLogService;
 

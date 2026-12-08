@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,6 +14,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/users/team-tree")
+@Tag(name = "Team hierarchy", description = "Subordination tree")
 public class TeamHierarchyController extends BaseController {
 
   private final I_TeamHierarchyService teamHierarchyService;

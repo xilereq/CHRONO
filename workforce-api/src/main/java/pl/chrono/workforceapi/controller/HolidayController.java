@@ -1,5 +1,6 @@
 package pl.chrono.workforceapi.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,7 @@ import pl.chrono.usermanager.service.AuthService;
 
 @RestController
 @RequestMapping("/api/holidays")
+@Tag(name = "Holidays", description = "Public holidays calendar")
 public class HolidayController extends BaseController {
 
   private final I_HolidayService holidayService;
